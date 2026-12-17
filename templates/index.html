@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">DAILY INSPIRATION</p>
+      <h1>Quote Generator</h1>
+      <p class="subtitle">A little wisdom for every moment.</p>
+    </header>
+
+    <section class="quote-card" aria-live="polite">
+      <div class="quote-mark">“</div>
+      <blockquote id="quote-text">The only way to do great work is to love what you do.</blockquote>
+      <p id="quote-author">— Steve Jobs</p>
+      <div class="quote-actions">
+        <button id="copy-quote" class="secondary-button" type="button" aria-label="Copy quote">
+          <span aria-hidden="true">⧉</span>
+          <span class="button-label">Copy</span>
+        </button>
+        <button id="new-quote" type="button">
+          <span class="button-icon" aria-hidden="true">↻</span>
+          <span class="button-label">New Quote</span>
+        </button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="history-section">
+      <div class="history-heading">
+        <h2>Recent Quotes</h2>
+        <span id="history-count">0 saved</span>
+      </div>
+      <div id="history-list" class="history-list">
+        <p class="empty-state">Your quote history will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
